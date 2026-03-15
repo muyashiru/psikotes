@@ -20,8 +20,15 @@ export const QuizEngine = ({ questions, testName, testId, timeLimit = 600 }) => 
   const progress = ((currentIndex + 1) / questions.length) * 100;
   
   const handleSelect = (optionId) => {
+    console.log("QuizEngine handleSelect triggered with:", optionId);
+    console.log("Current answers state:", answers);
+    console.log("Current question:", currentQuestion);
+
     // Prevent selecting again if already selected and transitioning
-    if (answers[currentQuestion.id] !== undefined) return;
+    if (answers[currentQuestion.id] !== undefined) {
+      console.log("Option already selected, ignoring click");
+      return;
+    }
     
     setAnswers(prev => ({ ...prev, [currentQuestion.id]: optionId }));
     

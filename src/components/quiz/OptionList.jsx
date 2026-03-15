@@ -22,10 +22,13 @@ export const OptionList = ({ options, selectedOption, onSelect, type = "text" })
         return (
           <button
             key={opt.id}
-            onClick={() => onSelect(opt.id)}
-            disabled={selectedOption !== undefined}
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelect(opt.id);
+            }}
             className={twMerge(
-              "relative flex items-center transition-all duration-200 border-2 rounded-xl text-left bg-white overflow-hidden group disabled:cursor-not-allowed",
+              "relative flex items-center transition-all duration-200 border-2 rounded-xl text-left bg-white overflow-hidden group",
               isImage ? "flex-col p-4 justify-center aspect-square" : "p-4",
               isSelected 
                 ? "border-primary-500 bg-primary-50 shadow-md transform scale-[1.02]" 
@@ -45,7 +48,7 @@ export const OptionList = ({ options, selectedOption, onSelect, type = "text" })
 
             {/* The option content */}
             <div className={twMerge(
-              "flex-1 font-medium text-slate-700",
+              "flex-1 font-medium text-slate-700 pointer-events-none",
               isImage ? "flex items-center justify-center w-full h-full pt-4" : ""
             )}>
               {isImage ? (
@@ -57,7 +60,7 @@ export const OptionList = ({ options, selectedOption, onSelect, type = "text" })
             
             {/* Selected indicator */}
             {isSelected && !isImage && (
-              <div className="absolute right-4 w-3 h-3 bg-primary-500 rounded-full animate-in zoom-in" />
+              <div className="absolute right-4 w-3 h-3 bg-primary-500 rounded-full animate-in zoom-in pointer-events-none" />
             )}
           </button>
         );
