@@ -23,8 +23,9 @@ export const OptionList = ({ options, selectedOption, onSelect, type = "text" })
           <button
             key={opt.id}
             onClick={() => onSelect(opt.id)}
+            disabled={selectedOption !== undefined}
             className={twMerge(
-              "relative flex items-center transition-all duration-200 border-2 rounded-xl text-left bg-white overflow-hidden group",
+              "relative flex items-center transition-all duration-200 border-2 rounded-xl text-left bg-white overflow-hidden group disabled:cursor-not-allowed",
               isImage ? "flex-col p-4 justify-center aspect-square" : "p-4",
               isSelected 
                 ? "border-primary-500 bg-primary-50 shadow-md transform scale-[1.02]" 

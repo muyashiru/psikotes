@@ -20,17 +20,20 @@ export const QuizEngine = ({ questions, testName, testId, timeLimit = 600 }) => 
   const progress = ((currentIndex + 1) / questions.length) * 100;
   
   const handleSelect = (optionId) => {
+    // Prevent selecting again if already selected and transitioning
+    if (answers[currentQuestion.id] !== undefined) return;
+    
     setAnswers(prev => ({ ...prev, [currentQuestion.id]: optionId }));
     
     // Auto next after slight delay if not last question
     if (currentIndex < questions.length - 1) {
       setTimeout(() => {
         setCurrentIndex(prev => prev + 1);
-      }, 400); // 400ms delay for visual feedback
+      }, 500); // 500ms delay for visual feedback
     } else {
       setTimeout(() => {
         setShowSummary(true);
-      }, 400);
+      }, 500);
     }
   };
   
